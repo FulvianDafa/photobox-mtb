@@ -1,0 +1,5 @@
+import {sqliteTable,text,integer} from "drizzle-orm/sqlite-core";
+export const frames=sqliteTable("frames",{id:text("id").primaryKey(),name:text("name").notNull(),theme:text("theme").notNull(),status:text("status").notNull(),config:text("config").notNull(),updatedAt:text("updated_at").notNull()});
+export const packages=sqliteTable("packages",{id:text("id").primaryKey(),config:text("config").notNull(),active:integer("active").notNull()});
+export const appSettings=sqliteTable("app_settings",{key:text("key").primaryKey(),value:text("value").notNull()});
+export const orders=sqliteTable("orders",{id:text("id").primaryKey(),config:text("config").notNull(),amount:integer("amount").notNull(),status:text("status").notNull(),createdAt:text("created_at").notNull(),expiresAt:text("expires_at").notNull(),paidAt:text("paid_at"),completedAt:text("completed_at"),emailStatus:text("email_status").notNull().default("none"),emailMasked:text("email_masked"),printRequested:integer("print_requested").notNull().default(0)});
