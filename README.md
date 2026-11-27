@@ -1,4 +1,4 @@
-# Photobox MTB — KILAS Photobooth Studio
+# MTB Photobooth Studio
 
 Prototipe web photobooth fisik dengan dua portal dalam satu aplikasi: booth pelanggan dan dashboard admin. Keduanya berbagi katalog frame, paket, transaksi, serta pengaturan booth.
 
@@ -58,10 +58,10 @@ Katalog contoh diinisialisasi otomatis pada akses API pertama. Gunakan **Gunakan
 
 ```text
 app/                 Halaman dan route API
-components/kilas/    UI booth, admin, dan preview frame
-lib/kilas-model.ts    Model dan seed katalog
-lib/kilas-server.ts   Penyimpanan serta alur transaksi
-lib/kilas-media.ts    Canvas, GIF, video, dan cetak
+components/mtb/    UI booth, admin, dan preview frame
+lib/mtb-model.ts    Model dan seed katalog
+lib/mtb-server.ts   Penyimpanan serta alur transaksi
+lib/mtb-media.ts    Canvas, GIF, video, dan cetak
 db/                   Skema D1
 drizzle/              Migrasi database
 public/demo/          Foto ilustrasi sintetis (untuk mode demo)

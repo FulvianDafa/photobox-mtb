@@ -1,1 +1,1 @@
-import Booth from "@/components/kilas/booth";export default function Home(){return <Booth/>}
+import Booth from "@/components/mtb/booth";export default function Home(){return <Booth/>}

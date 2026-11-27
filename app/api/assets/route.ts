@@ -1,3 +1,3 @@
-import {bucket,reply,handleError,fail} from "@/lib/kilas-server";
+import {bucket,reply,handleError,fail} from "@/lib/mtb-server";
 export const dynamic="force-dynamic";
 export async function POST(r:Request){try{const f=(await r.formData()).get("file");if(!(f instanceof File)||f.type!=="image/png"||f.size>5*1024*1024||f.size<8)fail("Unggah PNG maksimum 5 MB.");const file=f as File;if(new Uint8Array(await file.slice(0,8).arrayBuffer()).join(",")!=="137,80,78,71,13,10,26,10")fail("File bukan PNG yang valid.");const k=crypto.randomUUID()+".png";await bucket().put("frames/"+k,await file.arrayBuffer(),{httpMetadata:{contentType:"image/png"}});return reply({url:"/api/assets/"+k},201)}catch(e){return handleError(e)}}

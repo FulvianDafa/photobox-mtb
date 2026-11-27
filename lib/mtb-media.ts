@@ -1,4 +1,4 @@
-import {dimensions,demoPhoto,filterCss,type Frame} from "./kilas-model";
+import {dimensions,demoPhoto,filterCss,type Frame} from "./mtb-model";
 const cache=new Map<string,Promise<HTMLImageElement>>();
 export function loadImage(url:string):Promise<HTMLImageElement>{const persistent=!url.startsWith("data:")&&!url.startsWith("blob:");if(persistent&&cache.has(url))return cache.get(url)!;const p=new Promise<HTMLImageElement>((ok,no)=>{const img=new Image();img.onload=()=>ok(img);img.onerror=()=>no(new Error("Gambar tidak tersedia."));img.src=url});if(persistent){cache.set(url,p);p.catch(()=>cache.delete(url))}return p}
 function cover(ctx:CanvasRenderingContext2D,img:CanvasImageSource,x:number,y:number,w:number,h:number){const a=img as HTMLImageElement&HTMLVideoElement&HTMLCanvasElement,iw=a.videoWidth||a.naturalWidth||a.width,ih=a.videoHeight||a.naturalHeight||a.height;if(!iw||!ih)return;const r=Math.max(w/iw,h/ih),sw=w/r,sh=h/r;ctx.drawImage(img,(iw-sw)/2,(ih-sh)/2,sw,sh,x,y,w,h)}
